@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>JC Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="mark">JC</div>
+      <div>
+        <p class="eyebrow">PROJETO EXPERIMENTAL</p>
+        <h1>JC Tracking</h1>
+        <p class="subtitle">Joy-Con como mãos virtuais no Android VR</p>
+      </div>
+    </header>
+
+    <section class="status-card" aria-live="polite">
+      <div class="status-line">
+        <span id="statusDot" class="dot"></span>
+        <strong id="statusText">Aguardando início do teste</strong>
+      </div>
+      <p id="statusHelp">Toque em “Iniciar teste” e conecte um controle compatível.</p>
+      <button id="startButton" class="primary">Iniciar teste</button>
+    </section>
+
+    <section class="hands" aria-label="Mãos virtuais">
+      <article class="hand-card">
+        <span class="hand-label">MÃO ESQUERDA</span>
+        <div class="hand-icon" id="leftHand" aria-hidden="true">✋</div>
+        <p id="leftState">Sem controle</p>
+      </article>
+      <article class="hand-card">
+        <span class="hand-label">MÃO DIREITA</span>
+        <div class="hand-icon right" id="rightHand" aria-hidden="true">✋</div>
+        <p id="rightState">Sem controle</p>
+      </article>
+    </section>
+
+    <section class="controls-card">
+      <h2>Controles detectados</h2>
+      <p id="controllerInfo">Nenhum controle detectado.</p>
+      <p class="hint">Dica: alguns navegadores só mostram o controle depois que você aperta um botão nele.</p>
+    </section>
+
+    <section class="demo-card">
+      <label class="switch-row" for="demoToggle">
+        <span>
+          <strong>Modo demonstração</strong>
+          <small>Anima as mãos sem precisar conectar Joy-Con.</small>
+        </span>
+        <input id="demoToggle" type="checkbox">
+      </label>
+    </section>
+
+    <footer>
+      <p>Versão 0.1 · Interface e teste inicial de controles</p>
+      <p>Este protótipo ainda não oferece rastreamento 6DoF.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
