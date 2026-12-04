@@ -12,6 +12,7 @@ const rightHand = document.querySelector("#rightHand");
 let running = false;
 let demo = false;
 let demoTick = 0;
+let demoLoopRunning = false;
 
 function setStatus(connected, title, help) {
   statusDot.classList.toggle("on", connected);
@@ -19,8 +20,13 @@ function setStatus(connected, title, help) {
   statusHelp.textContent = help;
 }
 
+function resetHands() {
+  leftHand.style.transform = "";
+  rightHand.style.transform = "scaleX(-1)";
+}
+
 function readControllers() {
-  if (!running) return;
+  if (!running || demo) return;
   const pads = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).filter(Boolean);
 
   if (pads.length === 0) {
@@ -43,7 +49,10 @@ function readControllers() {
 }
 
 function animateDemo() {
-  if (!demo) return;
+  if (!demo) {
+    demoLoopRunning = false;
+    return;
+  }
   demoTick += 0.08;
   leftHand.style.transform = "translateY(" + Math.sin(demoTick) * 10 + "px) rotate(" + Math.sin(demoTick) * 7 + "deg)";
   rightHand.style.transform = "translateY(" + Math.sin(demoTick + 1.5) * 10 + "px) scaleX(-1) rotate(" + Math.sin(demoTick + 1.5) * 7 + "deg)";
@@ -55,27 +64,34 @@ function animateDemo() {
 }
 
 startButton.addEventListener("click", () => {
-  running = true;
+  if (demoToggle.checked) {
+    running = false;
+    demo = true;
+    demoTick = 0;
+    if (!demoLoopRunning) {
+      demoLoopRunning = true;
+      animateDemo();
+    }
+    return;
+  }
+
   demo = false;
-  demoToggle.checked = false;
-  leftHand.style.transform = "";
-  rightHand.style.transform = "scaleX(-1)";
+  running = true;
+  resetHands();
   setStatus(false, "Teste ativo · procurando controles", "Se o controle estiver conectado, pressione um botão.");
   readControllers();
 });
 
 demoToggle.addEventListener("change", () => {
-  demo = demoToggle.checked;
-  if (demo) {
-    running = false;
-    demoTick = 0;
-    animateDemo();
+  demo = false;
+  running = false;
+  resetHands();
+  leftState.textContent = "Sem controle";
+  rightState.textContent = "Sem controle";
+  if (demoToggle.checked) {
+    setStatus(false, "Modo demonstração selecionado", "Agora toque em “Iniciar teste” para começar a animação.");
   } else {
-    leftHand.style.transform = "";
-    rightHand.style.transform = "scaleX(-1)";
-    leftState.textContent = "Sem controle";
-    rightState.textContent = "Sem controle";
-    setStatus(false, "Modo demonstração desligado", "Toque em “Iniciar teste” para procurar controles.");
+    setStatus(false, "Modo de controle selecionado", "Toque em “Iniciar teste” para procurar Joy-Con.");
   }
 });
 
