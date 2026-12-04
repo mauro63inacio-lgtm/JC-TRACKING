@@ -1,35 +1,31 @@
 # JC Tracking
 
-Projeto experimental para investigar o uso de controles Joy-Con como mãos virtuais em jogos e experiências VR para Android com headset VR Box.
+Protótipo experimental para investigar o uso de controles Joy-Con como controles virtuais em experiências VR para Android com headset VR Box.
 
-## Estado atual
+## Interface desta versão
 
-**Protótipo inicial de interface e leitura de controles.** Esta versão:
-- mostra duas mãos virtuais na tela;
-- tenta detectar controles compatíveis pela Gamepad API do navegador;
-- exibe o nome e o estado de conexão dos controles;
-- oferece modo de demonstração para testar a interface sem Joy-Con.
-
-Ainda **não** faz leitura direta dos sensores IMU dos Joy-Con nem rastreamento 6DoF. A orientação e, principalmente, a posição absoluta precisam de uma solução de sensores e rastreamento que será pesquisada quando os controles estiverem disponíveis.
+- Tela de demonstração em duas lentes lado a lado, com cenário de mansão, TV desligada e Joy-Cons flutuantes.
+- Layout adaptável para celular.
+- Leitura da orientação do celular pela API `DeviceOrientationEvent`, quando o navegador e o aparelho oferecem o sensor.
+- Leitura básica de controles e botões pela Gamepad API.
+- Modo demonstração que abre o cenário sem precisar conectar Joy-Con.
 
 ## Como testar
 
-1. Abra `index.html` em um navegador compatível.
-2. Toque em **Iniciar teste**.
-3. Conecte um controle Bluetooth compatível e pressione um botão para o navegador reconhecê-lo.
-4. Se ainda não tiver os Joy-Con, ative **Modo demonstração** para ver a interface.
+1. Abra o projeto pelo GitHub Pages ou sirva os arquivos em um servidor local.
+2. Toque em **Entrar no teste** com **Modo demonstração** ativado para abrir a visão estéreo.
+3. Mova o celular para testar a leitura de orientação, se o navegador permitir.
+4. Desative o modo demonstração e entre novamente para procurar controles Bluetooth compatíveis.
 
-> Observação: o suporte à Gamepad API e a controles Joy-Con varia conforme navegador, Android e dispositivo. Esta página não garante compatibilidade com todos os aparelhos.
+## Limitações importantes
 
-## Próximas etapas
+- O cenário desta versão é uma composição visual feita em CSS; a imagem panorâmica de referência de seis direções ainda não foi incorporada como arquivo de imagem ao repositório.
+- A orientação do celular não é rastreamento de cabeça 6DoF nem fornece posição no espaço.
+- A Gamepad API permite identificar alguns controles, botões e eixos, mas não garante acesso aos sensores IMU dos Joy-Con.
+- Os Joy-Cons mostrados na demonstração são elementos visuais; não acompanham movimento real dos controles nesta versão.
 
-1. Testar conexão real dos Joy-Con.
-2. Identificar quais botões e eixos o navegador consegue ler.
-3. Pesquisar acesso seguro aos sensores de movimento.
-4. Avaliar uma solução externa para posição espacial; IMU sozinha acumula erro e não fornece posição absoluta confiável.
+## Arquivos
 
-## Estrutura
-
-- `index.html` — interface.
-- `style.css` — visual.
-- `app.js` — lógica da demonstração e leitura da Gamepad API.
+- `index.html` — interface e estrutura da experiência.
+- `style.css` — visual estéreo, mansão e Joy-Cons flutuantes.
+- `app.js` — modo demonstração, orientação do celular e leitura básica da Gamepad API.
