@@ -49,6 +49,8 @@ function handleOrientation(event) {
 }
 
 function startDemo() {
+  // Keep the checkbox visibly enabled while demonstration mode is active.
+  demoToggle.checked = true;
   running = false;
   demo = true;
   vrDemo.hidden = false;
