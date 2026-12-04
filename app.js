@@ -9,6 +9,7 @@ const vrDemo = $("#vrDemo");
 const gyroStatus = $("#gyroStatus");
 const directionName = $("#directionName");
 const directionAngles = $("#directionAngles");
+const fullscreenButton = $("#fullscreenButton");
 let demo = false;
 let orientationSeen = false;
 let yaw = 0;
@@ -83,6 +84,40 @@ function readControllers() {
     ? pads.map((pad, i) => (i + 1) + ". " + (pad.id || "Controle") + " · " + pad.buttons.length + " botões · " + pad.axes.length + " eixos").join(" | ")
     : "Nenhum Joy-Con detectado. Conecte por Bluetooth e pressione um botão.";
 }
+
+
+async function toggleVrFullscreen() {
+  if (document.fullscreenElement || vrDemo.classList.contains("vr-fullscreen")) {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch {}
+    }
+    vrDemo.classList.remove("vr-fullscreen");
+    fullscreenButton.textContent = "Entrar em tela cheia de VR";
+    return;
+  }
+  try {
+    if (vrDemo.requestFullscreen) {
+      await vrDemo.requestFullscreen({ navigationUI: "hide" });
+    } else {
+      vrDemo.classList.add("vr-fullscreen");
+    }
+    fullscreenButton.textContent = "Sair da tela cheia";
+    if (screen.orientation && screen.orientation.lock) {
+      try { await screen.orientation.lock("landscape"); } catch {}
+    }
+  } catch {
+    vrDemo.classList.add("vr-fullscreen");
+    fullscreenButton.textContent = "Sair da tela cheia";
+  }
+}
+
+fullscreenButton.addEventListener("click", toggleVrFullscreen);
+document.addEventListener("fullscreenchange", () => {
+  const active = document.fullscreenElement === vrDemo;
+  if (!active) vrDemo.classList.remove("vr-fullscreen");
+  fullscreenButton.textContent = active || vrDemo.classList.contains("vr-fullscreen")
+    ? "Sair da tela cheia" : "Entrar em tela cheia de VR";
+});
 
 startButton.addEventListener("click", () => {
   window.removeEventListener("deviceorientation", handleOrientation, true);
