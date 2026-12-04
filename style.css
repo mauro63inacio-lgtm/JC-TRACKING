@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1220;
+  color: #eef4ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #1b2b48, #0b1220 55%); }
+.app { width: min(760px, 100%); margin: 0 auto; padding: 28px 18px 36px; }
+.top { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+.mark { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px; background: linear-gradient(145deg, #66e0c2, #3a8ee8); color: #081322; font-weight: 900; font-size: 22px; }
+.eyebrow { margin: 0 0 4px; color: #70ddc4; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+h1 { margin: 0; font-size: clamp(27px, 6vw, 38px); }
+.subtitle { margin: 4px 0 0; color: #aab9d0; font-size: 14px; }
+.status-card, .hand-card, .controls-card, .demo-card { border: 1px solid #293951; background: #131f31; border-radius: 20px; padding: 20px; box-shadow: 0 12px 32px #0003; }
+.status-line { display: flex; align-items: center; gap: 10px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #8b98aa; }
+.dot.on { background: #65e0a6; box-shadow: 0 0 12px #65e0a688; }
+.status-card p, .controls-card p { color: #aab9d0; line-height: 1.5; }
+button { border: 0; border-radius: 12px; padding: 13px 18px; font: inherit; font-weight: 800; cursor: pointer; }
+.primary { margin-top: 8px; width: 100%; color: #071521; background: #70ddc4; }
+.hands { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+.hand-card { text-align: center; padding: 18px 10px; }
+.hand-label { color: #91a6c2; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+.hand-icon { font-size: clamp(54px, 13vw, 82px); margin: 16px 0 8px; filter: drop-shadow(0 8px 12px #0005); transition: transform .15s ease; }
+.hand-icon.right { transform: scaleX(-1); }
+.hand-card p { margin: 0; color: #b8c8dc; font-size: 13px; }
+.controls-card, .demo-card { margin-top: 14px; }
+h2 { margin: 0; font-size: 18px; }
+.hint, small { color: #8fa3bf !important; font-size: 12px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
+.switch-row small { display: block; margin-top: 5px; }
+input { width: 22px; height: 22px; accent-color: #70ddc4; }
+footer { padding: 22px 4px 0; text-align: center; color: #778ba6; font-size: 11px; }
+@media (max-width: 420px) { .app { padding: 20px 13px 28px; } .status-card { padding: 17px; } }
