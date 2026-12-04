@@ -14,11 +14,11 @@
 /* Duas aberturas circulares reais para a imagem de cada olho */
 .stereo{isolation:isolate;background:#000}
 .stereo::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#000;
--webkit-mask-image:radial-gradient(circle at 25% 50%,transparent 0 21.5%,#000 22.2%),radial-gradient(circle at 75% 50%,transparent 0 21.5%,#000 22.2%);
+-webkit-mask-image:radial-gradient(circle at 25% 50%,transparent 0 23.5%,#000 24.2%),radial-gradient(circle at 75% 50%,transparent 0 23.5%,#000 24.2%);
 -webkit-mask-composite:source-in;
-mask-image:radial-gradient(circle at 25% 50%,transparent 0 21.5%,#000 22.2%),radial-gradient(circle at 75% 50%,transparent 0 21.5%,#000 22.2%);
+mask-image:radial-gradient(circle at 25% 50%,transparent 0 23.5%,#000 24.2%),radial-gradient(circle at 75% 50%,transparent 0 23.5%,#000 24.2%);
 mask-composite:intersect}
-.stereo .pancake-lens{position:absolute;top:50%;width:min(43%,42vh);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid rgba(190,225,255,.85);border-radius:50%;pointer-events:none;z-index:3;box-shadow:0 0 0 3px rgba(0,0,0,.8)}
+.stereo .pancake-lens{position:absolute;top:50%;width:min(47%,46vh);aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;pointer-events:none;z-index:3;box-shadow:none}
 .stereo .pancake-left{left:25%}
 .stereo .pancake-right{left:75%}
 .vr-loading{z-index:4}
