@@ -3,46 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05070c">
+  <meta name="theme-color" content="#050505">
   <title>JC Tracking</title>
-  <link rel="stylesheet" href="style.css?v=20261204d">
+  <link rel="stylesheet" href="style.css?v=20261204e">
 </head>
 <body>
   <main class="app">
-    <header class="top">
-      <div class="mark">JC</div>
-      <div><p class="eyebrow">EXPERIÊNCIA VR · ANDROID</p><h1>JC Tracking</h1><p class="subtitle">Ambiente imersivo com controles Joy-Con</p></div>
-    </header>
+    <header class="top"><div class="mark">JC</div><div><p class="eyebrow">EXPERIÊNCIA VR · ANDROID</p><h1>JC Tracking</h1><p class="subtitle">Mansão de referência · visão estéreo</p></div></header>
     <section class="status-card" aria-live="polite">
       <div class="status-line"><span id="statusDot" class="dot"></span><strong id="statusText">Pronto para iniciar</strong></div>
-      <p id="statusHelp">Entre na experiência e permita o acesso aos sensores de orientação, se solicitado.</p>
+      <p id="statusHelp">Toque para abrir a mansão na visão dividida do VR Box.</p>
       <button id="startButton" class="primary">Entrar no teste</button>
     </section>
-
-    <section id="vrDemo" class="vr-demo" aria-label="Visualização VR" hidden>
-      <div class="vr-heading"><strong>JC TRACKING · VISÃO ESTÉREO</strong><span id="gyroStatus">Aguardando orientação</span></div>
-      <div class="stereo" id="stereo">
-        <div class="lens" aria-label="Lente esquerda"><div class="scene" id="leftScene">
-          <div class="ceiling"></div><div class="back-wall"></div><div class="windows"></div><div class="stairs"></div><div class="lion-art"></div><div class="tv"></div><div class="fireplace"></div><div class="plants"></div><div class="floor"></div><div class="sofa"></div><div class="table"></div>
-          <div class="joy joy-blue"><i></i><b></b><b></b><b></b></div><div class="joy joy-red"><i></i><b></b><b></b><b></b></div>
-        </div></div>
-        <div class="lens" aria-label="Lente direita"><div class="scene" id="rightScene">
-          <div class="ceiling"></div><div class="back-wall"></div><div class="windows"></div><div class="stairs"></div><div class="lion-art"></div><div class="tv"></div><div class="fireplace"></div><div class="plants"></div><div class="floor"></div><div class="sofa"></div><div class="table"></div>
-          <div class="joy joy-blue"><i></i><b></b><b></b><b></b></div><div class="joy joy-red"><i></i><b></b><b></b><b></b></div>
-        </div></div>
+    <section id="vrDemo" class="vr-demo" aria-label="Visão estéreo da mansão" hidden>
+      <div class="vr-heading"><strong>JC TRACKING · VR ESTÉREO</strong><span id="gyroStatus">Aguardando orientação</span></div>
+      <div class="stereo">
+        <div class="lens"><div class="scene eye-left" id="leftScene" role="img" aria-label="Vista esquerda da mansão"></div></div>
+        <div class="lens"><div class="scene eye-right" id="rightScene" role="img" aria-label="Vista direita da mansão"></div></div>
       </div>
       <div class="direction-readout"><span id="directionName">Frente</span><span id="directionAngles">Yaw 0° · Pitch 0°</span></div>
-      <p class="vr-note">Os Joy-Cons são elementos visuais flutuantes nesta demonstração. A Gamepad API identifica controles e botões; ainda não lê os sensores de movimento dos Joy-Con.</p>
+      <p class="vr-note">A cena usa as seis perspectivas da imagem de referência: esquerda, frente, direita, atrás, cima e baixo. A TV permanece desligada e os Joy-Cons aparecem na própria imagem.</p>
     </section>
-
-    <section class="hands" aria-label="Estado dos controles">
-      <article class="hand-card"><span class="hand-label">JOY-CON ESQUERDO</span><div class="controller blue-controller" id="leftHand"><i></i><b></b><b></b><b></b></div><p id="leftState">Aguardando controle</p></article>
-      <article class="hand-card"><span class="hand-label">JOY-CON DIREITO</span><div class="controller red-controller" id="rightHand"><i></i><b></b><b></b><b></b></div><p id="rightState">Aguardando controle</p></article>
-    </section>
-    <section class="controls-card"><h2>Controles detectados</h2><p id="controllerInfo">Nenhum controle detectado.</p><p class="hint">Conecte os Joy-Con por Bluetooth e pressione um botão para o navegador tentar reconhecê-los.</p></section>
-    <section class="demo-card"><label class="switch-row" for="demoToggle"><span><strong>Modo demonstração</strong><small>Abre o cenário e testa a orientação do celular sem Joy-Con.</small></span><input id="demoToggle" type="checkbox" checked></label></section>
-    <footer><p>Protótipo experimental · JC Tracking</p><p>Orientação do celular não equivale a rastreamento 6DoF.</p></footer>
+    <section class="controls-card"><h2>Controles</h2><p id="controllerInfo">Aguardando controles Bluetooth.</p><p class="hint">A Gamepad API detecta botões e eixos compatíveis. O acesso ao sensor de movimento interno dos Joy-Con ainda depende de suporte específico do navegador.</p></section>
+    <section class="demo-card"><label class="switch-row" for="demoToggle"><span><strong>Modo demonstração</strong><small>Usa a orientação do celular para mudar entre as seis vistas.</small></span><input id="demoToggle" type="checkbox" checked></label></section>
+    <footer><p>JC Tracking · protótipo experimental</p><p>Orientação do celular não equivale a rastreamento 6DoF.</p></footer>
   </main>
-  <script src="app.js?v=20261204d"></script>
+  <script src="app.js?v=20261204e"></script>
 </body>
 </html>
