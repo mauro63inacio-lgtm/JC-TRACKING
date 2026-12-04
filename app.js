@@ -1,22 +1,22 @@
-const startButton = document.querySelector("#startButton");
-const demoToggle = document.querySelector("#demoToggle");
-const statusDot = document.querySelector("#statusDot");
-const statusText = document.querySelector("#statusText");
-const statusHelp = document.querySelector("#statusHelp");
-const controllerInfo = document.querySelector("#controllerInfo");
-const leftState = document.querySelector("#leftState");
-const rightState = document.querySelector("#rightState");
-const leftHand = document.querySelector("#leftHand");
-const rightHand = document.querySelector("#rightHand");
-const vrDemo = document.querySelector("#vrDemo");
-const vrRoom = document.querySelector("#vrRoom");
-const gyroStatus = document.querySelector("#gyroStatus");
+const $ = (selector) => document.querySelector(selector);
+const startButton = $("#startButton");
+const demoToggle = $("#demoToggle");
+const statusDot = $("#statusDot");
+const statusText = $("#statusText");
+const statusHelp = $("#statusHelp");
+const controllerInfo = $("#controllerInfo");
+const leftState = $("#leftState");
+const rightState = $("#rightState");
+const vrDemo = $("#vrDemo");
+const gyroStatus = $("#gyroStatus");
+const directionName = $("#directionName");
+const directionAngles = $("#directionAngles");
 
 let running = false;
 let demo = false;
-let gyroReady = false;
-let lastGamma = 0;
-let lastBeta = 0;
+let orientationSeen = false;
+let yaw = 0;
+let pitch = 0;
 
 function setStatus(connected, title, help) {
   statusDot.classList.toggle("on", connected);
@@ -24,98 +24,88 @@ function setStatus(connected, title, help) {
   statusHelp.textContent = help;
 }
 
-function resetHands() {
-  leftHand.style.transform = "";
-  rightHand.style.transform = "scaleX(-1)";
-}
-
-function setHandsWaiting() {
-  leftState.textContent = "Aguardando Joy-Con";
-  rightState.textContent = "Aguardando Joy-Con";
-  leftHand.style.transform = "";
-  rightHand.style.transform = "scaleX(-1)";
+function directionFromAngles() {
+  if (pitch < -28) return "Cima";
+  if (pitch > 35) return "Baixo";
+  if (yaw < -32) return "Esquerda";
+  if (yaw > 32) return "Direita";
+  return "Frente";
 }
 
 function handleOrientation(event) {
   if (!demo) return;
-  if (typeof event.gamma !== "number" || typeof event.beta !== "number") return;
-  gyroReady = true;
-  lastGamma = Math.max(-45, Math.min(45, event.gamma));
-  lastBeta = Math.max(-35, Math.min(35, event.beta - 45));
-  // Move the room panorama in the opposite direction of the phone's rotation.
-  vrRoom.style.setProperty("--look-x", (50 - lastGamma * 1.1) + "%");
-  vrRoom.style.setProperty("--look-y", (50 - lastBeta * 0.7) + "%");
-  gyroStatus.textContent = "Giroscópio detectado · mova a cabeça";
+  if (typeof event.alpha !== "number" || typeof event.beta !== "number" || typeof event.gamma !== "number") return;
+  orientationSeen = true;
+  yaw = Math.round(event.gamma);
+  pitch = Math.round(event.beta - 45);
+  const direction = directionFromAngles();
+  directionName.textContent = direction;
+  directionAngles.textContent = "Yaw " + yaw + "° · Pitch " + pitch + "°";
+  gyroStatus.textContent = "Orientação detectada · mova o celular";
+  document.querySelectorAll(".scene").forEach((scene) => {
+    scene.style.setProperty("--look-x", Math.max(0, Math.min(100, 50 + yaw * 0.8)) + "%");
+    scene.style.setProperty("--look-y", Math.max(0, Math.min(100, 50 + pitch * 0.6)) + "%");
+    scene.dataset.direction = direction.toLowerCase();
+  });
 }
 
 function startDemo() {
-  // Keep the checkbox visibly enabled while demonstration mode is active.
-  demoToggle.checked = true;
-  running = false;
   demo = true;
+  running = false;
+  orientationSeen = false;
   vrDemo.hidden = false;
-  controllerInfo.textContent = "Modo demonstração: mãos paradas, aguardando os Joy-Cons. Nenhuma conexão real está sendo lida.";
-  setHandsWaiting();
-  setStatus(true, "Modo demonstração ativo", "Casa virtual aberta. As mãos estão aguardando os Joy-Cons.");
-  gyroStatus.textContent = "Verificando giroscópio…";
+  controllerInfo.textContent = "Demonstração visual ativa. Nenhum sensor de movimento dos Joy-Con está sendo lido.";
+  leftState.textContent = "Visual flutuante · sem conexão";
+  rightState.textContent = "Visual flutuante · sem conexão";
+  setStatus(true, "Demonstração aberta", "Mansão virtual em visão estéreo. A orientação depende do sensor do celular.");
+  gyroStatus.textContent = "Verificando sensor do celular…";
   if ("DeviceOrientationEvent" in window) {
     window.addEventListener("deviceorientation", handleOrientation);
     setTimeout(() => {
-      if (demo && !gyroReady) gyroStatus.textContent = "Giroscópio não detectado ou sem permissão";
-    }, 1800);
+      if (demo && !orientationSeen) gyroStatus.textContent = "Sensor indisponível ou sem permissão";
+    }, 2000);
   } else {
-    gyroStatus.textContent = "Este aparelho/navegador não informa giroscópio";
+    gyroStatus.textContent = "Este navegador não oferece orientação";
   }
 }
 
 function readControllers() {
-  if (!running || demo) return;
-  const pads = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).filter(Boolean);
-  if (pads.length === 0) {
-    controllerInfo.textContent = "Nenhum controle detectado. Se já conectou, aperte um botão no controle e tente novamente.";
+  if (!running || demo || !navigator.getGamepads) return;
+  const pads = Array.from(navigator.getGamepads()).filter(Boolean);
+  if (!pads.length) {
+    controllerInfo.textContent = "Nenhum controle detectado. Pressione um botão no Joy-Con depois de conectá-lo.";
     leftState.textContent = "Aguardando Joy-Con";
     rightState.textContent = "Aguardando Joy-Con";
-    setStatus(false, "Teste ativo · aguardando controle", "Conecte o controle por Bluetooth e pressione um botão.");
+    setStatus(false, "Procurando controles", "A Gamepad API ainda não encontrou um controle.");
     return;
   }
-  controllerInfo.textContent = pads.map((pad, index) =>
-    (index + 1) + ". " + (pad.id || "Controle sem identificação") + " · " + pad.buttons.length + " botões · " + pad.axes.length + " eixos"
-  ).join("\n");
-  leftState.textContent = pads[0] ? "Controle 1 conectado" : "Sem controle";
-  rightState.textContent = pads[1] ? "Controle 2 conectado" : "Sem controle";
-  setStatus(true, pads.length + " controle(s) detectado(s)", "Leitura básica pela Gamepad API. Sensores de movimento dos Joy-Cons ainda precisam ser implementados.");
-  leftHand.style.transform = pads[0] && pads[0].buttons.some(button => button.pressed) ? "translateY(-8px)" : "";
-  rightHand.style.transform = pads[1] && pads[1].buttons.some(button => button.pressed) ? "translateY(-8px) scaleX(-1)" : "scaleX(-1)";
+  controllerInfo.textContent = pads.map((pad, index) => (index + 1) + ". " + (pad.id || "Controle") + " · " + pad.buttons.length + " botões · " + pad.axes.length + " eixos").join("\n");
+  leftState.textContent = pads[0] ? "Controle 1 detectado" : "Aguardando controle";
+  rightState.textContent = pads[1] ? "Controle 2 detectado" : "Aguardando controle";
+  setStatus(true, pads.length + " controle(s) detectado(s)", "Leitura básica de botões/eixos. Movimento dos Joy-Con ainda não implementado.");
+  $("#leftHand").classList.toggle("pressed", !!pads[0]?.buttons.some((button) => button.pressed));
+  $("#rightHand").classList.toggle("pressed", !!pads[1]?.buttons.some((button) => button.pressed));
 }
 
 startButton.addEventListener("click", () => {
+  window.removeEventListener("deviceorientation", handleOrientation);
+  vrDemo.hidden = true;
   if (demoToggle.checked) {
     startDemo();
-    return;
+  } else {
+    demo = false;
+    running = true;
+    setStatus(false, "Teste de controles ativo", "Conecte os Joy-Con e pressione um botão.");
+    readControllers();
   }
-  demo = false;
-  running = true;
-  vrDemo.hidden = true;
-  window.removeEventListener("deviceorientation", handleOrientation);
-  resetHands();
-  setStatus(false, "Teste ativo · procurando controles", "Se o controle estiver conectado, pressione um botão.");
-  readControllers();
 });
 
 demoToggle.addEventListener("change", () => {
   demo = false;
   running = false;
-  vrDemo.hidden = true;
-  gyroReady = false;
   window.removeEventListener("deviceorientation", handleOrientation);
-  resetHands();
-  leftState.textContent = "Sem controle";
-  rightState.textContent = "Sem controle";
-  if (demoToggle.checked) {
-    setStatus(false, "Modo demonstração selecionado", "Agora toque em “Iniciar teste” para abrir a casa virtual.");
-  } else {
-    setStatus(false, "Modo de controle selecionado", "Toque em “Iniciar teste” para procurar Joy-Con.");
-  }
+  vrDemo.hidden = true;
+  setStatus(false, demoToggle.checked ? "Demonstração selecionada" : "Modo de controles selecionado", "Toque em “Entrar no teste” para continuar.");
 });
 
 window.addEventListener("gamepadconnected", readControllers);
