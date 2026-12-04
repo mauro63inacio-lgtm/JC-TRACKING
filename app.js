@@ -17,10 +17,10 @@ function buildVr(){
  scene=new THREE.Scene();
  const geometry=new THREE.SphereGeometry(40,128,96);geometry.scale(-1,1,1);
  textureLoader=new THREE.TextureLoader();
- textureLoader.load(new URL("assets/mansion-360.webp",document.baseURI).href,
+ textureLoader.load(new URL("assets/mansion-360(1)-1.webp",document.baseURI).href,
   texture=>{texture.colorSpace=THREE.SRGBColorSpace;scene.add(new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map:texture})));loading.hidden=true;gyroStatus.textContent="Panorama carregado · aguardando movimento";},
   undefined,
-  ()=>{loading.hidden=false;loading.textContent="Imagem 360° ainda não publicada em assets/mansion-360.webp";gyroStatus.textContent="Falta o arquivo da mansão no GitHub";});
+  ()=>{loading.hidden=false;loading.textContent="Imagem 360° ainda não publicada em assets/mansion-360(1)-1.webp";gyroStatus.textContent="Falta o arquivo da mansão no GitHub";});
  leftCamera=new THREE.PerspectiveCamera(90,1,.01,100);rightCamera=new THREE.PerspectiveCamera(90,1,.01,100);resizeVr();window.addEventListener("resize",resizeVr);
 }
 function resizeVr(){if(!renderer)return;const w=canvas.clientWidth||640,h=canvas.clientHeight||320;renderer.setSize(w,h,false);leftCamera.aspect=(w/2)/h;rightCamera.aspect=(w/2)/h;leftCamera.updateProjectionMatrix();rightCamera.updateProjectionMatrix();}
