@@ -1,31 +1,35 @@
 # JC Tracking
 
-Protótipo experimental para investigar o uso de controles Joy-Con como controles virtuais em experiências VR para Android com headset VR Box.
+Protótipo experimental para controles Joy-Con e experiências VR em Android com headset VR Box.
 
-## Interface desta versão
+## Referência visual
 
-- Tela de demonstração em duas lentes lado a lado, com cenário de mansão, TV desligada e Joy-Cons flutuantes.
-- Layout adaptável para celular.
-- Leitura da orientação do celular pela API `DeviceOrientationEvent`, quando o navegador e o aparelho oferecem o sensor.
-- Leitura básica de controles e botões pela Gamepad API.
-- Modo demonstração que abre o cenário sem precisar conectar Joy-Con.
+A pasta `assets` contém a imagem de referência da mansão aprovada para o protótipo. A tela de teste usa essa imagem real em vez de reconstruir a sala com formas CSS.
+
+## Nesta versão
+
+- Tela dividida em duas lentes para o headset VR Box.
+- Imagem de referência com seis perspectivas: esquerda, frente, direita, atrás, cima e baixo.
+- A orientação do celular troca a perspectiva apresentada.
+- TV desligada e Joy-Cons azul/vermelho aparecem na própria referência visual.
 
 ## Como testar
 
-1. Abra o projeto pelo GitHub Pages ou sirva os arquivos em um servidor local.
-2. Toque em **Entrar no teste** com **Modo demonstração** ativado para abrir a visão estéreo.
-3. Mova o celular para testar a leitura de orientação, se o navegador permitir.
-4. Desative o modo demonstração e entre novamente para procurar controles Bluetooth compatíveis.
+1. Abra o site publicado pelo GitHub Pages.
+2. Mantenha o modo demonstração ligado.
+3. Toque em **Entrar no teste**.
+4. Permita o sensor de orientação, se o navegador solicitar, e mova o celular.
 
-## Limitações importantes
+## Limitações técnicas
 
-- O cenário desta versão é uma composição visual feita em CSS; a imagem panorâmica de referência de seis direções ainda não foi incorporada como arquivo de imagem ao repositório.
-- A orientação do celular não é rastreamento de cabeça 6DoF nem fornece posição no espaço.
-- A Gamepad API permite identificar alguns controles, botões e eixos, mas não garante acesso aos sensores IMU dos Joy-Con.
-- Os Joy-Cons mostrados na demonstração são elementos visuais; não acompanham movimento real dos controles nesta versão.
+- A imagem é uma composição de seis vistas, não um panorama 360° contínuo. A troca de direção seleciona a vista correspondente.
+- As duas lentes mostram a mesma referência visual; esta etapa ainda não implementa renderização estereoscópica com paralaxe binocular real.
+- A orientação do celular não é rastreamento de cabeça 6DoF.
+- A Gamepad API detecta controles, botões e eixos compatíveis, mas não garante acesso aos sensores IMU dos Joy-Con.
 
 ## Arquivos
 
-- `index.html` — interface e estrutura da experiência.
-- `style.css` — visual estéreo, mansão e Joy-Cons flutuantes.
-- `app.js` — modo demonstração, orientação do celular e leitura básica da Gamepad API.
+- `index.html` — interface.
+- `style.css` — apresentação da imagem de referência em duas lentes.
+- `app.js` — seleção das seis vistas pela orientação do celular.
+- `assets/jc-mansion-directions.webp` — imagem da mansão com as seis direções.
